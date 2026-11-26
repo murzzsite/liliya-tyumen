@@ -286,7 +286,7 @@
     showTab(k);
     const sel = $('#scenarioSelect');
     if (sel && !sel.dataset.touched) sel.value = SELECT_VALUES[k];
-    if (hint) hint.textContent = `Осталось 6 из 154 комплексов — те, что подходят сценарию ${SC_NAMES[k]}. Нажмите другой сценарий, чтобы сравнить.`;
+    if (hint) hint.textContent = `Осталось 6 из 154 комплексов - те, что подходят сценарию ${SC_NAMES[k]}. Нажмите другой сценарий, чтобы сравнить.`;
     refreshCount();
   }
   scnEls.forEach((s, i) => $('.scn__btn', s).addEventListener('click', () => selectScenario(i)));
