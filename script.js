@@ -157,9 +157,9 @@
   const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   const mix = (a, b, t) => `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)},${Math.round(a[1] + (b[1] - a[1]) * t)},${Math.round(a[2] + (b[2] - a[2]) * t)})`;
   const C = {
-    top: hex('#ffffff'), l: hex('#b7cdc7'), r: hex('#86a59d'),
-    dTop: hex('#f1f6f4'), dL: hex('#d3e1dd'), dR: hex('#c3d5d0'),
-    sTop: hex('#7d1f35'), sL: hex('#5e1527'), sR: hex('#451020'),
+    top: hex('#ffffff'), l: hex('#bccbdb'), r: hex('#8ea4bb'),
+    dTop: hex('#f2f5f9'), dL: hex('#d5dfea'), dR: hex('#c5d2e0'),
+    sTop: hex('#1f66b3'), sL: hex('#174f8c'), sR: hex('#113d6d'),
   };
   const NORMALS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
   const CORN = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
@@ -177,16 +177,16 @@
     const plate = [];
     for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2; plate.push([Math.cos(a) * 372, Math.sin(a) * 322]); }
     const poly = (pts, fill) => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); };
-    poly(plate.map(p => P(p[0], p[1], -14)), '#c5d6d1');
+    poly(plate.map(p => P(p[0], p[1], -14)), '#c8d4e1');
     // боковая стенка плиты
     for (let i = 0; i < plate.length; i++) {
       const a = plate[i], b = plate[(i + 1) % plate.length];
       const nx = (a[0] + b[0]) / 2, ny = (a[1] + b[1]) / 2;
       const yr = nx * sn + ny * cs;
       if (yr <= 0) continue;
-      poly([P(a[0], a[1], 0), P(b[0], b[1], 0), P(b[0], b[1], -14), P(a[0], a[1], -14)], '#aec4be');
+      poly([P(a[0], a[1], 0), P(b[0], b[1], 0), P(b[0], b[1], -14), P(a[0], a[1], -14)], '#b0c0d2');
     }
-    poly(plate.map(p => P(p[0], p[1], 0)), '#f4f8f6');
+    poly(plate.map(p => P(p[0], p[1], 0)), '#f4f7fa');
     // река Тура
     const riverL = [], riverR = [];
     for (let y = -330; y <= 330; y += 15) {
@@ -195,7 +195,7 @@
       const half = Math.sqrt(Math.max(0, 1 - clipY * clipY)) * 372;
       riverL.push(P(Math.max(-half, rx - 25), y, 0.4)); riverR.push(P(Math.min(half, rx + 25), y, 0.4));
     }
-    poly(riverL.concat(riverR.reverse()), '#b9d6da');
+    poly(riverL.concat(riverR.reverse()), '#a9c9e6');
 
     const set = activeSet();
     const inSet = set ? new Set(set) : null;
@@ -236,7 +236,7 @@
     if (stepMode === 4 && set && set[0] != null) {
       const b = B[set[0]];
       const p = P(b.x, b.y, b.h * (1 + 1.1) + 18 + Math.sin(keyPulse) * 4);
-      ctx.fillStyle = '#7d1f35';
+      ctx.fillStyle = '#1f66b3';
       ctx.beginPath(); ctx.arc(p[0], p[1], 7, 0, Math.PI * 2); ctx.fill();
       ctx.fillRect(p[0] - 1.5, p[1] + 5, 3, 14);
       ctx.fillRect(p[0] - 1.5, p[1] + 12, 8, 3);
@@ -377,6 +377,10 @@
     if (payload._gotcha) return;
     if (!payload.name || (!payload.phone && !payload.contact)) {
       statusEl.textContent = 'Заполните имя и телефон, чтобы я смогла связаться с вами.';
+      return;
+    }
+    if (payload.phone && payload.phone.replace(/\D/g, '').length < 11) {
+      statusEl.textContent = 'Проверьте номер телефона: не хватает цифр.';
       return;
     }
     statusEl.textContent = '';

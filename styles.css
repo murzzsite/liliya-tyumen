@@ -1,16 +1,16 @@
 /* Лилия — новостройки Тюмени.
    Идея: 154 жилых комплекса на реке Туре — неподвижная половина экрана; прокрутка отбирает из них 5–7. */
 :root {
-  --bg: #f7f9f8;
-  --surface: #ebf0ee;
-  --ink: #06525c;
-  --muted: #2f737d;
-  --field: #06525c;
-  --field-ink: #f7f9f8;
-  --field-soft: #0f6572;
-  --accent: #7d1f35;      /* цвет бархатного дивана с её портрета — единственный акцент, только на действии */
-  --accent-dark: #5e1527;
-  --stage: #e1ebe8;
+  --bg: #f5f8fb;
+  --surface: #e6edf5;
+  --ink: #173a5e;
+  --muted: #4c6884;
+  --field: #1d4a78;
+  --field-ink: #f5f8fb;
+  --field-soft: #2a5a8c;
+  --accent: #1f66b3;      /* голубо-синий акцент, только на действии (палитра сине-серо-голубая по просьбе Лилии) */
+  --accent-dark: #164f8c;
+  --stage: #e2eaf3;
 
   --font-head: 'Alegreya', 'Georgia', serif;
   --font-body: 'Source Serif 4', 'Georgia', serif;
@@ -97,7 +97,7 @@ strong, b { font-weight: 600; }
 .stage { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); padding: 20px 0 20px var(--gut); }
 .stage__in { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--stage); }
 .stage__map { position: absolute; inset: 0; width: 100%; height: 100%; }
-.stage__photo { position: absolute; inset: 0; background: #0e3a4a; will-change: clip-path; }
+.stage__photo { position: absolute; inset: 0; background: #16324f; will-change: clip-path; }
 .stage__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; will-change: transform; }
 .stage__count {
   position: absolute; left: 0; bottom: 0; background: var(--bg); padding: 14px 24px 16px 20px;
@@ -174,7 +174,7 @@ strong, b { font-weight: 600; }
 .menu__grp th { font-family: var(--font-head); font-weight: 800; font-size: var(--s-lead); padding-top: 44px !important; padding-bottom: 6px; }
 .menu__grp:first-child th { padding-top: 0 !important; }
 
-/* ---------- процесс: билет на бирюзовом поле ---------- */
+/* ---------- процесс: билет на синем поле ---------- */
 .process { background: var(--field); color: var(--field-ink); margin-top: var(--gap); margin-right: calc(var(--gut) * -1); padding: clamp(40px, 5vw, 72px) calc(var(--gut) + clamp(20px, 3vw, 48px)) clamp(72px, 8vw, 110px) clamp(20px, 3vw, 48px) !important; }
 .process h2 { color: var(--field-ink); margin-bottom: 40px; }
 .slip { background: var(--bg); color: var(--ink); padding: 12px 28px 40px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 97.5% 100%, 95% calc(100% - 14px), 92.5% 100%, 90% calc(100% - 14px), 87.5% 100%, 85% calc(100% - 14px), 82.5% 100%, 80% calc(100% - 14px), 77.5% 100%, 75% calc(100% - 14px), 72.5% 100%, 70% calc(100% - 14px), 67.5% 100%, 65% calc(100% - 14px), 62.5% 100%, 60% calc(100% - 14px), 57.5% 100%, 55% calc(100% - 14px), 52.5% 100%, 50% calc(100% - 14px), 47.5% 100%, 45% calc(100% - 14px), 42.5% 100%, 40% calc(100% - 14px), 37.5% 100%, 35% calc(100% - 14px), 32.5% 100%, 30% calc(100% - 14px), 27.5% 100%, 25% calc(100% - 14px), 22.5% 100%, 20% calc(100% - 14px), 17.5% 100%, 15% calc(100% - 14px), 12.5% 100%, 10% calc(100% - 14px), 7.5% 100%, 5% calc(100% - 14px), 2.5% 100%, 0 calc(100% - 14px)); }
@@ -231,8 +231,8 @@ strong, b { font-weight: 600; }
 }
 .form select option { color: var(--ink); background: var(--bg); }
 .form textarea { min-height: 104px; resize: vertical; }
-.form input::placeholder, .form textarea::placeholder { color: rgba(247, 249, 248, .62); }
-.form input:focus, .form select:focus, .form textarea:focus { background: #17808f; outline: 3px solid var(--field-ink); outline-offset: 0; }
+.form input::placeholder, .form textarea::placeholder { color: rgba(245, 248, 251, .66); }
+.form input:focus, .form select:focus, .form textarea:focus { background: #356ba3; outline: 3px solid var(--field-ink); outline-offset: 0; }
 .form__consent { font-size: var(--s-small); max-width: none; }
 .form .btn--block { margin-top: 6px; }
 .form__status { font-size: var(--s-small); min-height: 1.4em; font-weight: 600; }
@@ -240,7 +240,7 @@ strong, b { font-weight: 600; }
 
 /* ---------- подвал ---------- */
 .footer { display: grid; grid-template-columns: 1fr 1fr; min-height: 92svh; background: var(--bg); }
-.footer__photo { position: relative; overflow: hidden; background: #0e3a4a; }
+.footer__photo { position: relative; overflow: hidden; background: #16324f; }
 .footer__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; transform: scale(1.32); transform-origin: 50% 12%; }
 .footer__body { padding: 36px var(--gut) 28px var(--pad); display: flex; flex-direction: column; }
 .footer__mark { font-family: var(--font-head); font-weight: 800; font-size: var(--s-lead); text-decoration: none; }
