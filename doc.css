@@ -44,7 +44,8 @@ a.card:hover{transform:translateY(-3px)}
 
 .tbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
 .tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.tbl td:last-child{text-align:right;font-weight:600;width:38%}
+@media (max-width:480px){.tbl td:last-child{width:42%;font-size:15px}}
 
 .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:15px 24px;margin:6px 8px 0 0}
 .btn:hover{background:var(--accent-dark)}
