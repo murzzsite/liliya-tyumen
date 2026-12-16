@@ -193,19 +193,6 @@ strong, b { font-weight: 600; }
 .bonus h3 { font-size: var(--s-head); }
 .bonus p { margin-top: 12px; max-width: 40ch; }
 
-/* ---------- кейсы ---------- */
-.reviews { padding: var(--gap) var(--gut) 0; }
-.reviews h2 { padding-left: calc(var(--pad) - var(--gut)); }
-.quotes { margin-top: 56px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 56px var(--gut); }
-.quote { font-size: var(--s-body); }
-.quote p { font-style: italic; font-size: var(--s-lead); line-height: 1.35; max-width: none; }
-.quote footer { margin-top: 18px; font-size: var(--s-small); }
-.quote footer strong { margin-right: 10px; }
-.quote--a { grid-column: 1 / 8; }
-.quote--b { grid-column: 6 / 13; }
-.quote--c { grid-column: 2 / 9; }
-.reviews .hint { margin-left: calc(var(--pad) - var(--gut)); }
-
 /* ---------- FAQ ---------- */
 .faq { padding: var(--gap) var(--gut) 0; display: grid; grid-template-columns: 4fr 8fr; gap: var(--pad); }
 .faq h2 { padding-left: calc(var(--pad) - var(--gut)); max-width: 10ch; }
@@ -299,9 +286,6 @@ strong, b { font-weight: 600; }
 
   .bonuses { grid-template-columns: 1fr; gap: 44px; }
   .bonuses__head { position: static; padding-left: 0; }
-  .reviews h2, .reviews .hint { padding-left: 0; margin-left: 0; }
-  .quotes { grid-template-columns: 1fr; gap: 44px; }
-  .quote--a, .quote--b, .quote--c { grid-column: 1; }
   .faq { grid-template-columns: 1fr; gap: 32px; }
   .faq h2 { padding-left: 0; }
   .faq__text { columns: 1; }
