@@ -395,7 +395,7 @@
     } catch (err) {
       console.error(err);
       btn.textContent = 'Ошибка, попробуйте ещё раз';
-      statusEl.textContent = 'Не получилось отправить. Напишите мне в Telegram: @cvliliya';
+      statusEl.textContent = 'Не получилось отправить. Позвоните +7 982 922-85-65 или напишите мне в Telegram: @cvliliya';
     } finally {
       setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3000);
     }
