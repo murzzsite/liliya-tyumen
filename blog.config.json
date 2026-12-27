@@ -1,0 +1,39 @@
+{
+  "siteName": "Лилия Дубовикова",
+  "siteUrl": "https://murzzsite.github.io/liliya-tyumen",
+  "lang": "ru",
+  "repo": "murzzsite/liliya-tyumen",
+  "ref": "",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Полезные статьи от Лилия Дубовикова",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Лилия Дубовикова",
+    "jobTitle": "",
+    "type": "Person"
+  },
+  "ctaTitle": "Обсудить ваш вопрос",
+  "ctaText": "Расскажите, что хотите уточнить, через форму на сайте.",
+  "ctaButton": "Перейти к форме",
+  "ctaUrl": "https://murzzsite.github.io/liliya-tyumen/#contacts",
+  "disclaimer": "",
+  "telegramNotify": false,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/presentation.html",
+    "/privacy.html"
+  ],
+  "indexNowKey": "168cfde384924323a2823a9bcbebb746",
+  "previewSecret": "e130b6998bbf6b6a",
+  "theme": {
+    "accent": "var(--accent)",
+    "bg": "var(--bg)",
+    "surface": "var(--surface)",
+    "ink": "var(--ink)",
+    "soft": "var(--muted)",
+    "accent-soft": "color-mix(in srgb, var(--accent) 10%, #ffffff)"
+  }
+}
